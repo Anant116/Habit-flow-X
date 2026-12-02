@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050816">
+<title>Habit FlowX — Habit Performance OS</title>
+<style>
+:root{--bg:#050816;--panel:#0b1228ee;--panel2:#101a36;--line:#24335b;--text:#f2f6ff;--muted:#8d99b8;--cyan:#58e6ff;--violet:#9d7cff;--green:#5dffa9;--yellow:#ffd166;--red:#ff6b7a;--pink:#ff70ba;--shadow:0 24px 80px #0009}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 5%,#4937aa33,transparent 34rem),radial-gradient(circle at 90% 10%,#00d9ff1c,transparent 30rem),var(--bg);color:var(--text);font:13px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-2;opacity:.16;background-image:linear-gradient(#7690ff10 1px,transparent 1px),linear-gradient(90deg,#7690ff10 1px,transparent 1px);background-size:32px 32px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}.hidden{display:none!important}
+.app{width:min(1550px,calc(100% - 28px));margin:auto;padding:18px 0 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;height:62px}.brand{display:flex;gap:11px;align-items:center}.logoMark{width:43px;height:43px;border:1px solid #58e6ff66;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#58e6ff1c,#9d7cff1c);font-size:20px}.logo{font-weight:950;font-size:22px;letter-spacing:-.8px}.logo em{font-style:normal;color:var(--cyan)}.tag,.tiny{font-size:8px;color:var(--muted);letter-spacing:1.8px;text-transform:uppercase}.user{display:flex;align-items:center;gap:9px}.avatar{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#061018;font-weight:950}.user b{font-size:11px}.user span{display:block;color:var(--muted);font-size:8px;margin-top:2px}.btn{border:1px solid var(--line);background:#ffffff0b;color:var(--text);border-radius:10px;padding:9px 12px;font-size:10px;font-weight:850}.btn:hover{border-color:#58e6ff77;transform:translateY(-1px)}.primary{background:linear-gradient(135deg,#58e6ff2d,#9d7cff30);border-color:#58e6ff55}.success{color:#061018;background:linear-gradient(135deg,var(--green),var(--cyan));border:0}.danger{color:#ff9aa5}.nav{position:sticky;top:9px;z-index:20;display:flex;gap:5px;padding:6px;background:#070d1dcc;border:1px solid var(--line);border-radius:15px;backdrop-filter:blur(20px);margin:8px 0 17px}.nav button{flex:1;border:0;background:transparent;color:var(--muted);border-radius:10px;padding:10px;font-size:10px;font-weight:900}.nav button.active,.nav button:hover{color:var(--text);background:linear-gradient(135deg,#58e6ff18,#9d7cff18)}
+.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:1.55fr .85fr;gap:15px}.full{grid-column:1/-1}.panel{position:relative;overflow:hidden;background:linear-gradient(145deg,#0c1530dd,#070d20e8);border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow);backdrop-filter:blur(18px)}.panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#fff0008,transparent 35%)}
+.hero{padding:30px;min-height:320px}.eyebrow{color:var(--cyan);font-size:8px;font-weight:950;letter-spacing:2.5px;text-transform:uppercase}.hero h1{font-size:clamp(36px,5vw,64px);line-height:.92;letter-spacing:-3px;margin:13px 0}.hero h1 span{color:var(--cyan);text-shadow:0 0 32px #58e6ff44}.hero p{color:var(--muted);line-height:1.7;max-width:700px}.progress{display:flex;align-items:center;gap:15px;margin-top:30px}.bar{height:11px;flex:1;background:#ffffff0a;border-radius:99px;overflow:hidden;border:1px solid #ffffff0d}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 0 22px #58e6ff88;transition:.5s}.pct{font-size:40px;font-weight:950;letter-spacing:-2px}.quick{padding:21px}.title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.title h2{font-size:13px;margin:0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{padding:14px;border:1px solid var(--line);border-radius:15px;background:#ffffff04}.stat b{font-size:23px}.stat span{display:block;color:var(--muted);font-size:8px;margin-top:4px}.cyan{color:var(--cyan)}.green{color:var(--green)}.yellow{color:var(--yellow)}.pink{color:var(--pink)}.quote{margin-top:10px;padding:12px 13px;border-left:2px solid var(--cyan);background:#58e6ff07;color:#aeb9d4;font-size:10px;line-height:1.6}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:15px 0 10px}.actions{display:flex;gap:7px;flex-wrap:wrap}.add{padding:21px}.form{display:grid;grid-template-columns:1.35fr .75fr .55fr .55fr .55fr auto;gap:7px}.input,.select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;color:var(--text);outline:0}.select option{background:#0b1228}.habits{padding:21px}.habit{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:11px;align-items:center;padding:14px;margin-bottom:9px;border:1px solid var(--line);border-radius:18px;background:#091125bb}.habit:hover{border-color:#58e6ff45}.icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#58e6ff16,#9d7cff16);font-size:18px}.name{font-weight:900;font-size:12px}.meta{font-size:8px;color:var(--muted);margin-top:5px}.days{display:flex;gap:3px}.day{width:23px;height:23px;border-radius:6px;display:grid;place-items:center;font-size:7px;background:#ffffff06;color:#64718f}.day.done{background:var(--cyan);color:#061018;box-shadow:0 0 12px #58e6ff44}.mission{min-width:120px;height:39px;border-radius:11px;border:1px solid var(--line);background:#ffffff08;color:#9eabc8;font-size:8px;font-weight:950}.mission.ready{color:var(--green);border-color:#5dffa966;background:#5dffa90b}.mission.running{color:var(--yellow);border-color:#ffd16666;background:#ffd1660b}.mission.done{color:#061018;background:linear-gradient(135deg,var(--cyan),var(--violet));border:0}.more{border:0;background:transparent;color:#74809e;font-size:17px}.timer{font-size:8px;color:var(--muted);margin-top:5px}.timer b{color:var(--yellow)}.heat{padding:21px}.heatGrid{display:grid;grid-template-columns:repeat(30,14px);gap:5px;width:max-content}.cell{width:14px;height:14px;border-radius:4px;background:#ffffff08}.l1{background:#5dffa933}.l2{background:#5dffa966}.l3{background:#58e6ff99}.l4{background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 9px #58e6ff55}
+.analytics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:21px}.metric{padding:15px;border:1px solid var(--line);border-radius:16px;background:#ffffff04}.metric label{font-size:7px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase}.metric b{display:block;font-size:27px;margin-top:6px}.chart{height:245px;margin:0 21px 21px;padding:10px;border:1px solid var(--line);border-radius:16px}.chart canvas{width:100%;height:100%}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.box{padding:21px}.achievement{display:flex;gap:11px;align-items:center;padding:11px;border:1px solid var(--line);border-radius:14px;background:#ffffff04;margin-bottom:8px}.badge{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#ffd16618;font-size:16px}.achievement b{font-size:9px}.achievement span{display:block;color:var(--muted);font-size:8px;margin-top:3px}.calendar{padding:21px;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.calhead{text-align:center;color:var(--muted);font-size:8px;padding:4px}.cal{min-height:62px;border:1px solid var(--line);border-radius:10px;padding:7px;background:#ffffff03;font-size:8px}.cal b{font-size:10px}.cal.done{border-color:#5dffa955;background:#5dffa90b}.cal.today{outline:1px solid #58e6ff88}.settings{display:grid;grid-template-columns:1fr 1fr;gap:15px}.setting{padding:21px}.setting h3{font-size:12px;margin:0 0 5px}.setting p{color:var(--muted);font-size:9px;line-height:1.6}.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:9px}.toggle{width:42px;height:24px;border:0;border-radius:99px;background:#182341;position:relative}.toggle i{position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#7785a7;transition:.2s}.toggle.on{background:#58e6ff33}.toggle.on i{left:21px;background:var(--cyan);box-shadow:0 0 12px #58e6ff88}.selectWide{min-width:170px}.empty{text-align:center;padding:38px;color:var(--muted);border:1px dashed var(--line);border-radius:17px}.empty b{display:block;color:var(--text);margin-bottom:6px}
+.auth{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 50% 15%,#58e6ff18,transparent 31rem),#050816}.authCard{width:min(520px,100%);padding:34px;border:1px solid #58e6ff44;border-radius:30px;background:linear-gradient(145deg,#0c1530f7,#070d20f8);box-shadow:0 35px 120px #000b;text-align:center}.authBrand{display:flex;gap:11px;align-items:center;justify-content:center;margin-bottom:24px}.authTitle{font-size:38px;letter-spacing:-2px;margin:0 0 8px;font-weight:950}.authTitle span{color:var(--cyan)}.authSub{color:var(--muted);font-size:10px;line-height:1.7;margin-bottom:22px}.field{text-align:left;margin:12px 0}.field label{display:block;color:var(--muted);font-size:7px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}.field input{width:100%;padding:14px;border:1px solid var(--line);border-radius:13px;background:#ffffff07;color:var(--text);outline:0}.authBtn{width:100%;padding:14px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#061018;font-weight:950;margin-top:6px}.msg{min-height:16px;color:var(--red);font-size:8px;margin-top:9px}.note{margin-top:15px;padding:11px;border-left:2px solid var(--cyan);background:#58e6ff07;color:var(--muted);font-size:7px;line-height:1.6;text-align:left}
+.modal{position:fixed;inset:0;z-index:400;display:none;place-items:center;padding:18px;background:#01040dcc;backdrop-filter:blur(10px)}.modal.open{display:grid}.modalBox{width:min(570px,100%);padding:24px;border:1px solid #58e6ff44;border-radius:22px;background:#0a1126;box-shadow:0 30px 100px #000b}.modalBox h2{margin:8px 0}.modalBox p{font-size:9px;color:var(--muted);line-height:1.6}.modalActions{display:flex;justify-content:flex-end;gap:7px;margin-top:16px}.toast{position:fixed;right:18px;bottom:18px;z-index:700;opacity:0;transform:translateY(15px);pointer-events:none;background:#0c1630;border:1px solid #58e6ff55;padding:11px 14px;border-radius:12px;font-size:9px;transition:.25s}.toast.show{opacity:1;transform:none}
+@media(max-width:1050px){.grid{grid-template-columns:1fr}.analytics{grid-template-columns:1fr 1fr}.twocol,.settings{grid-template-columns:1fr}.full{grid-column:auto}}
+@media(max-width:760px){.app{width:calc(100% - 16px)}.nav{overflow:auto}.nav button{min-width:100px}.form{grid-template-columns:1fr 1fr}.form .primary{grid-column:span 2}.habit{grid-template-columns:auto 1fr auto}.days{display:none}.analytics{grid-template-columns:1fr 1fr}.hero{padding:23px}.hero h1{font-size:40px}.userText{display:none}}
+@media(max-width:480px){.analytics,.settings,.stats{grid-template-columns:1fr}.form{grid-template-columns:1fr}.form .primary{grid-column:auto}.mission{min-width:90px}.hero h1{font-size:36px}}
+
+/* GROUP PROJECT / ABOUT SECTION */
+.aboutSection{
+  margin-top:15px;
+  padding:0;
+  scroll-margin-top:90px;
+}
+.aboutHero{
+  position:relative;
+  overflow:hidden;
+  padding:30px;
+  min-height:250px;
+  background:
+    radial-gradient(circle at 15% 20%, #58e6ff16, transparent 26rem),
+    radial-gradient(circle at 85% 70%, #9d7cff18, transparent 24rem),
+    linear-gradient(145deg,#0c1530ee,#070d20ee);
+}
+.aboutHero:after{
+  content:"";
+  position:absolute;
+  width:260px;height:260px;
+  right:-110px;top:-110px;
+  border:1px solid #58e6ff22;
+  border-radius:50%;
+  box-shadow:0 0 0 35px #58e6ff05,0 0 0 70px #9d7cff04;
+}
+.aboutHero h2{
+  margin:9px 0 10px;
+  font-size:clamp(25px,4vw,42px);
+  letter-spacing:-1.8px;
+}
+.aboutHero h2 span{color:var(--cyan);text-shadow:0 0 28px #58e6ff44}
+.aboutHero p{
+  max-width:800px;
+  color:var(--muted);
+  line-height:1.8;
+  font-size:10px;
+  margin:0;
+}
+.projectPills{
+  display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;
+}
+.projectPill{
+  border:1px solid var(--line);
+  background:#ffffff05;
+  border-radius:999px;
+  padding:7px 10px;
+  color:#b9c5df;
+  font-size:7px;
+  font-weight:900;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+}
+.devWrap{padding:24px}
+.devHead{
+  display:flex;justify-content:space-between;align-items:end;gap:15px;
+  margin-bottom:17px;
+}
+.devHead h3{margin:0;font-size:15px}
+.devHead p{margin:4px 0 0;color:var(--muted);font-size:8px}
+.devGrid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+}
+.devCard{
+  position:relative;
+  overflow:hidden;
+  padding:17px;
+  min-height:120px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:linear-gradient(145deg,#ffffff06,#ffffff02);
+  transition:.25s;
+}
+.devCard:hover{
+  transform:translateY(-4px);
+  border-color:#58e6ff66;
+  box-shadow:0 15px 35px #0005;
+}
+.devCard:before{
+  content:"";
+  position:absolute;
+  left:-30%;top:0;width:60%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  animation:devScan 2.8s linear infinite;
+}
+.devNo{
+  font-size:8px;color:var(--cyan);font-weight:950;letter-spacing:1.5px;
+}
+.devName{
+  font-size:14px;font-weight:950;margin-top:12px;
+  letter-spacing:-.3px;
+}
+.devRole{
+  margin-top:6px;color:var(--muted);font-size:7px;
+  letter-spacing:1.2px;text-transform:uppercase;
+}
+.scrollHint{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  color:#697895;font-size:7px;letter-spacing:2px;text-transform:uppercase;
+  margin:18px 0 2px;
+}
+.scrollHint i{
+  width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan));
+}
+.scrollHint i:last-child{background:linear-gradient(90deg,var(--violet),transparent)}
+.projectFooter{
+  margin-top:15px;padding:17px 21px;
+  display:flex;justify-content:space-between;align-items:center;gap:15px;
+  border-top:1px solid var(--line);
+  color:#65718e;font-size:7px;letter-spacing:1px;
+}
+.projectFooter b{color:#aeb9d4}
+@keyframes teamFlashIn{
+  0%{opacity:0;transform:translateY(30px);filter:blur(10px)}
+  18%{opacity:1;transform:none;filter:none}
+  78%{opacity:1;transform:none}
+  100%{opacity:0;transform:translateY(-20px);filter:blur(5px)}
+}
+.teamFlashInner{text-align:center;padding:25px}
+.teamFlashInner span{display:block;color:var(--cyan);font-size:9px;font-weight:950;letter-spacing:4px;margin-bottom:12px}
+.teamFlashInner b{display:block;color:#f2f6ff;font-size:clamp(18px,5vw,42px);font-weight:950;letter-spacing:-1px;text-shadow:0 0 32px #58e6ff55;max-width:1000px}
+@keyframes devScan{
+  0%{transform:translateX(-180%)}
+  100%{transform:translateX(330%)}
+}
+@media(max-width:900px){.devGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.devGrid{grid-template-columns:1fr}.aboutHero{padding:23px}.devWrap{padding:18px}.projectFooter{flex-direction:column;align-items:flex-start}}
+
+@keyframes flowFlash{0%{opacity:0;transform:scale(.72);filter:blur(16px)}18%{opacity:1;transform:scale(1);filter:blur(0)}72%{opacity:1;transform:scale(1.02)}100%{opacity:0;transform:scale(1.08);filter:blur(7px)}}body.compactMode .habit{padding:9px;border-radius:14px}body.compactMode .icon{width:36px;height:36px}body.compactMode .hero{min-height:270px}
+body[data-theme="violet"]{--cyan:#b99cff;--violet:#ff70ba;--green:#7dffcf}
+body[data-theme="emerald"]{--cyan:#62ffc0;--violet:#55d6ff;--green:#9dff72}
+body[data-theme="mono"]{--cyan:#ffffff;--violet:#aeb6c7;--green:#d8dee9;--yellow:#e9edf4;--pink:#c8ced9}
+body[data-theme="mono"] .bar i{background:linear-gradient(90deg,#8993a8,#fff)}
+</style>
+</head>
+<body>
+<div id="auth" class="auth" autocomplete="off">
+<div class="authCard">
+<div class="authBrand"><div class="logoMark">◈</div><div><div class="logo">Habit <em>FlowX</em></div><div class="tag">PERSONAL HABIT COMMAND CENTER</div></div></div>
+<h1 class="authTitle">Welcome to <span>FlowX.</span></h1>
+<p class="authSub">Enter your name. That's it. No account, no password, no unnecessary setup.</p>
+<div class="field"><label>Your name</label><input id="authName" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Enter your name" onkeydown="if(event.key==='Enter')enterFlowX()"></div>
+<button class="authBtn" onclick="enterFlowX()">ENTER FLOWX →</button>
+<div class="msg" id="authMsg"></div>
+<div class="note">Your habits are saved locally on this browser/device. Clearing browser storage or using a different device can remove or hide this data. Use <b>Data Vault → Export JSON</b> for a backup.</div>
+</div></div></div>
+<div id="app" class="app hidden">
+<header class="top"><div class="brand"><div class="logoMark">◈</div><div><div class="logo">Habit <em>FlowX</em></div><div class="tag">Enterprise Habit Performance OS</div></div></div>
+<div class="user"><div class="avatar" id="avatar">U</div><div class="userText"><b id="userDisplay">User</b><span id="userHandle">@user</span></div><button class="btn" onclick="changeName()">CHANGE NAME</button></div></header>
+<nav class="nav">
+<button class="active" data-view="dashboard">◉ Command Center</button><button data-view="analytics">⌁ Analytics</button><button data-view="calendar">▦ Calendar</button><button data-view="achievements">✦ Achievements</button><button data-view="settings">⚙ System</button><button data-view="about">✦ About</button>
+</nav>
+
+<section class="view active" id="dashboard"><div class="grid">
+<section class="panel hero"><div class="eyebrow" id="modeLabel">STRICT MODE • DAILY PROTOCOL</div><h1>Build the life.<br><span>Track the system.</span></h1><p id="motivation">Your future is built in ordinary days.</p><div class="progress"><div class="bar"><i id="progressFill"></i></div><div class="pct" id="percent">0%</div></div></section>
+<aside class="panel quick"><div class="title"><h2>System telemetry</h2><span class="tiny">LIVE</span></div><div class="stats">
+<div class="stat"><b class="cyan" id="doneCount">0/0</b><span>Today's missions</span></div><div class="stat"><b class="yellow" id="bestStreak">0 🔥</b><span>Best active streak</span></div><div class="stat"><b class="green" id="perfectDays">0</b><span>Perfect days</span></div><div class="stat"><b class="pink" id="totalCompletions">0</b><span>Total completions</span></div>
+</div><div class="quote" id="statusLine"></div></aside>
+
+<section class="panel full add"><div class="title"><h2>Deploy a new habit</h2><span class="tiny">ANTI-INSTANT-COMPLETE ENGINE</span></div>
+<div class="form"><input class="input" id="habitName" placeholder="Habit name — e.g. Deep Work"><input class="input" id="habitGoal" placeholder="Target — e.g. 60 min"><select class="select" id="habitIcon"><option>⚡</option><option>🧠</option><option>💪</option><option>📚</option><option>💧</option><option>🏃</option><option>🎯</option><option>💻</option><option>🧘</option><option>🌱</option></select>
+<select class="select" id="habitMin"><option value="5">5 min</option><option value="10">10 min</option><option value="20" selected>20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="90">90 min</option></select>
+<select class="select" id="habitDifficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="elite">Elite</option></select>
+<button class="btn primary" onclick="addHabit()">＋ Deploy Habit</button></div></section>
+
+<section class="panel full habits"><div class="title"><h2>Today's mission queue</h2><span class="tiny" id="dateLabel"></span></div><div id="habits"></div></section>
+<section class="panel full heat"><div class="title"><h2>Consistency matrix</h2><span class="tiny">LAST 30 DAYS</span></div><div id="heat"></div></section>
+</div></section>
+
+<section class="view" id="analytics"><section class="panel"><div class="title" style="padding:21px 21px 0"><h2>Performance analytics</h2><span class="tiny">BEHAVIORAL TELEMETRY</span></div><div class="analytics">
+<div class="metric"><label>Completion rate</label><b class="cyan" id="rate">0%</b></div><div class="metric"><label>Current streak</label><b class="yellow" id="currentStreak">0</b></div><div class="metric"><label>30-day consistency</label><b class="green" id="consistency">0%</b></div><div class="metric"><label>Active habits</label><b class="pink" id="activeHabits">0</b></div>
+</div><div class="chart"><canvas id="chart"></canvas></div></section>
+<div class="twocol"><section class="panel box"><div class="title"><h2>Habit leaderboard</h2><span class="tiny">RANKED</span></div><div id="leaderboard"></div></section><section class="panel box"><div class="title"><h2>Insight engine</h2><span class="tiny">RULE BASED</span></div><div id="insights"></div></section></div></section>
+
+<section class="view" id="calendar"><section class="panel"><div class="title" style="padding:21px 21px 0"><h2>Activity calendar</h2><span class="tiny" id="monthLabel"></span></div><div class="calendar" id="calendarGrid"></div></section></section>
+<section class="view" id="achievements"><section class="panel box"><div class="title"><h2>Achievement vault</h2><span class="tiny">UNLOCKED PROTOCOLS</span></div><div id="achievementsList"></div></section></section>
+
+<section class="view" id="settings">
+<div class="settings">
+
+<section class="panel setting">
+  <div class="eyebrow">FLOWX CONTROL CENTER</div>
+  <h3>Operating profile</h3>
+  <p>Configure how the habit engine behaves. Everything stays local to this browser.</p>
+  <div class="row"><span>Current mode</span>
+    <select class="select selectWide" id="modeSelect" onchange="changeMode(this.value)">
+      <option value="strict">Strict Mode</option><option value="balanced">Balanced Mode</option><option value="focus">Focus Mode</option>
+    </select>
+  </div>
+  <div class="row"><span>Default difficulty</span>
+    <select class="select selectWide" id="globalDifficulty" onchange="changeDifficulty(this.value)">
+      <option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option><option value="elite">Elite</option>
+    </select>
+  </div>
+  <div class="row"><span>Compact layout</span><button class="toggle" data-setting="compact"><i></i></button></div>
+  <div class="row"><span>Reduced effects</span><button class="toggle" data-setting="reducedEffects"><i></i></button></div>
+</section>
+
+<section class="panel setting">
+  <div class="eyebrow">PERSONALIZATION</div>
+  <h3>Appearance & identity</h3>
+  <p>Make the command center feel like your own product workspace.</p>
+  <div class="row"><span>Display name</span><button class="btn primary" onclick="changeName()">Change name</button></div>
+  <div class="row"><span>Theme</span>
+    <select class="select selectWide" id="themeSelect" onchange="changeTheme(this.value)">
+      <option value="midnight">Midnight Cyan</option><option value="violet">Violet Pulse</option><option value="emerald">Emerald Grid</option><option value="mono">Monochrome</option>
+    </select>
+  </div>
+  <div class="row"><span>Animations</span><button class="toggle on" data-setting="motion"><i></i></button></div>
+  <div class="row"><span>Mission sounds</span><button class="toggle on" data-setting="sound"><i></i></button></div>
+</section>
+
+<section class="panel setting">
+  <div class="eyebrow">SMART SYSTEM</div>
+  <h3>Automation & reminders</h3>
+  <p>Browser-native preferences only. No server and no account are required.</p>
+  <div class="row"><span>Reminder preference</span>
+    <select class="select selectWide" id="reminderSelect" onchange="saveReminder(this.value)">
+      <option value="off">Off</option><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option>
+    </select>
+  </div>
+  <div class="row"><span>Browser notifications</span><button class="btn" onclick="requestNotifications()">Enable</button></div>
+  <div class="row"><span>Permission</span><span class="tiny" id="notifyStatus">Unavailable</span></div>
+  <div class="row"><span>Auto refresh telemetry</span><button class="toggle on" data-setting="autoRefresh"><i></i></button></div>
+</section>
+
+<section class="panel setting">
+  <div class="eyebrow">MOTIVATION ENGINE</div>
+  <h3>Mindset controls</h3>
+  <p>Rotate prompts without relying on an external AI service.</p>
+  <div class="actions">
+    <button class="btn primary" onclick="newMotivation()">⚡ Generate motivation</button>
+    <button class="btn" onclick="copyMotivation()">Copy</button>
+  </div>
+  <div class="quote" id="motivationBox"></div>
+  <div class="row"><span>Show motivational prompts</span><button class="toggle on" data-setting="motivation"><i></i></button></div>
+</section>
+
+<section class="panel setting">
+  <div class="eyebrow">DATA VAULT</div>
+  <h3>Backup & portability</h3>
+  <p>No database is used. Export your local state before clearing browser data or changing devices.</p>
+  <div class="actions">
+    <button class="btn primary" onclick="exportData('json')">↓ Export JSON</button>
+    <button class="btn" onclick="exportData('csv')">↓ Export CSV</button>
+    <button class="btn" onclick="document.getElementById('importFile').click()">↑ Import JSON</button>
+    <input hidden id="importFile" type="file" accept=".json" onchange="importData(event)">
+  </div>
+</section>
+
+<section class="panel setting">
+  <div class="eyebrow">QUICK ACTIONS</div>
+  <h3>Maintenance</h3>
+  <p>Useful controls for daily operation and project demos.</p>
+  <div class="actions">
+    <button class="btn" onclick="resetToday()">↻ Reset today</button>
+    <button class="btn" onclick="resetSettings()">⚙ Reset settings</button>
+    <button class="btn" onclick="showSystemInfo()">ⓘ System info</button>
+  </div>
+</section>
+
+<section class="panel setting">
+  <div class="eyebrow">EXPERIENCE</div>
+  <h3>Interface preferences</h3>
+  <p>Small controls that make the application behave more like a finished consumer product.</p>
+  <div class="row"><span>Confetti / celebration</span><button class="toggle on" data-setting="confetti"><i></i></button></div>
+  <div class="row"><span>Streak emoji</span><button class="toggle on" data-setting="streakEmoji"><i></i></button></div>
+  <div class="row"><span>Ambient effects</span><button class="toggle on" data-setting="motion"><i></i></button></div>
+</section>
+
+<section class="panel setting">
+  <div class="eyebrow">LOCAL PROFILE</div>
+  <h3 id="settingsName">User</h3>
+  <p>This build intentionally has no login, password, account server, or database. Your profile is simply a display name plus local browser storage.</p>
+  <div class="actions"><button class="btn primary" onclick="changeName()">Change display name</button></div>
+</section>
+
+<section class="panel setting">
+  <div class="eyebrow">PROJECT INFO</div>
+  <h3>About this build</h3>
+  <p>Open the About section to view the project description and all four developers.</p>
+  <div class="actions">
+    <button class="btn primary" onclick="document.querySelector('[data-view=\"about\"]').click()">✦ Open About & Developers</button>
+  </div>
+</section>
+
+<section class="panel setting">
+  <div class="eyebrow">DANGER ZONE</div>
+  <h3>Reset local data</h3>
+  <p>Deletes your habits, completion history, timers and preferences from this browser. Export first if you care about the data.</p>
+  <button class="btn danger" onclick="resetUser()">Reset all Habit FlowX data</button>
+</section>
+
+</div></section>
+
+
+<section class="view" id="about">
+  <section class="panel aboutSection aboutHero">
+    <div class="eyebrow">GROUP PROJECT • HABIT FLOWX</div>
+    <h2>Built by <span>the team.</span></h2>
+    <p>
+      Habit FlowX is a browser-based habit performance system designed to turn daily goals
+      into measurable missions. The project focuses on habit tracking, streaks, analytics,
+      achievements, personalization, and a clean command-center style interface — without
+      requiring an account server or external database.
+    </p>
+    <div class="projectPills">
+      <span class="projectPill">Local-first</span>
+      <span class="projectPill">No database</span>
+      <span class="projectPill">Responsive UI</span>
+      <span class="projectPill">Habit analytics</span>
+      <span class="projectPill">Streak system</span>
+      <span class="projectPill">Data export</span>
+    </div>
+  </section>
+
+  <section class="panel devWrap">
+    <div class="devHead">
+      <div>
+        <div class="eyebrow">DEVELOPMENT TEAM</div>
+        <h3>Project Developers</h3>
+        <p>Designed, developed and presented as a group project.</p>
+      </div>
+      <span class="tiny">4 MEMBERS</span>
+    </div>
+
+    <div class="devGrid">
+      <article class="devCard">
+        <div class="devNo">01 / DEV</div>
+        <div class="devName">ANANT TIWARI</div>
+        <div class="devRole">Project Developer</div>
+      </article>
+      <article class="devCard">
+        <div class="devNo">02 / DEV</div>
+        <div class="devName">ANSH TRIVEDI</div>
+        <div class="devRole">Project Developer</div>
+      </article>
+      <article class="devCard">
+        <div class="devNo">03 / DEV</div>
+        <div class="devName">ANANT GUPTA</div>
+        <div class="devRole">Project Developer</div>
+      </article>
+      <article class="devCard">
+        <div class="devNo">04 / DEV</div>
+        <div class="devName">SHREYA SHUKLA</div>
+        <div class="devRole">Project Developer</div>
+      </article>
+    </div>
+
+    <div class="scrollHint">
+      <i></i><span>Team credits • keep scrolling</span><i></i>
+    </div>
+  </section>
+
+  <div class="panel projectFooter">
+    <span>HABIT <b>FLOWX</b> • HABIT PERFORMANCE OS</span>
+    <span>GROUP PROJECT • 4 DEVELOPERS • LOCAL-FIRST BUILD</span>
+  </div>
+</section>
+
+<div class="modal" id="verifyModal"><div class="modalBox"><div class="eyebrow">Verification gate</div><h2>Mission verification</h2><p id="verifyText"></p><div class="modalActions"><button class="btn" onclick="closeVerify()">Not yet</button><button class="btn success" onclick="confirmComplete()">VERIFY & COMPLETE</button></div></div></div>
+<div class="modal" id="editModal"><div class="modalBox"><div class="eyebrow">Habit configuration</div><h2>Edit habit</h2><p>Changes apply to future runs.</p><div class="field"><label>Name</label><input class="input" id="editName"></div><div class="field"><label>Goal</label><input class="input" id="editGoal"></div><div class="form" style="grid-template-columns:1fr 1fr 1fr"><select class="select" id="editIcon"><option>⚡</option><option>🧠</option><option>💪</option><option>📚</option><option>💧</option><option>🏃</option><option>🎯</option><option>💻</option><option>🧘</option><option>🌱</option></select><select class="select" id="editMin"><option value="5">5 min</option><option value="10">10 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="90">90 min</option></select><select class="select" id="editDifficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option><option value="elite">Elite</option></select></div><div class="modalActions"><button class="btn" onclick="closeEdit()">Cancel</button><button class="btn primary" onclick="saveEdit()">Save changes</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const PROFILE_KEY="habitflowx_profile_v3",DATA_KEY="habitflowx_data_v3";
+const DEFAULTS=[
+{id:1,name:"Study",goal:"2 hours",icon:"📚",min:20,difficulty:"normal",history:{},runs:{}},
+{id:2,name:"DSA Practice",goal:"1 hour",icon:"💻",min:20,difficulty:"hard",history:{},runs:{}},
+{id:3,name:"Workout",goal:"30 min",icon:"💪",min:20,difficulty:"normal",history:{},runs:{}},
+{id:4,name:"German",goal:"20 min",icon:"🧠",min:20,difficulty:"easy",history:{},runs:{}}
+];
+const QUOTES=["Discipline is doing it when motivation disappears.","The boring reps are the ones that build the extraordinary result.","Your future is built in ordinary days.","Win the next hour. The rest can wait.","Consistency beats intensity when intensity is inconsistent.","No zero days. No fake progress. Execute.","Make the system stronger than your mood.","You do not need more motivation. You need fewer negotiations with yourself."];
+const SOUND_FREQ={easy:[523,659],normal:[523,659,784],hard:[392,523,784,1046],elite:[330,494,659,988,1319]};
+let currentUser=null,data=null,pendingComplete=null,editingId=null;
+
+function cloneDefaults(){return JSON.parse(JSON.stringify({habits:DEFAULTS,settings:{mode:"strict",difficulty:"normal",sound:true,motion:true,motivation:true,autoRefresh:true,confetti:true,compact:false,reducedEffects:false,streakEmoji:true,reminder:"off",theme:"midnight"}}))}
+function dateKey(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function parseKey(k){let [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)}
+function today(){return dateKey()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(m){let t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove("show"),2300)}
+function loadLocal(){try{let p=JSON.parse(localStorage.getItem(PROFILE_KEY)||"null"),d=JSON.parse(localStorage.getItem(DATA_KEY)||"null");return {p,d}}catch(e){return{p:null,d:null}}}
+function saveLocal(){if(currentUser){localStorage.setItem(PROFILE_KEY,JSON.stringify({name:currentUser}));localStorage.setItem(DATA_KEY,JSON.stringify(data))}}
+function enterFlowX(){let n=document.getElementById("authName").value.trim().replace(/\s+/g," ");if(!n){authMsg.textContent="Enter your name first.";return}currentUser=n;data=loadLocal().d||cloneDefaults();data.settings={...cloneDefaults().settings,...(data.settings||{})};saveLocal();auth.classList.add("hidden");app.classList.remove("hidden");clearAuthFields();userDisplay.textContent=currentUser;userHandle.textContent="LOCAL PROFILE";avatar.textContent=currentUser.charAt(0).toUpperCase();syncSettingsUI();render();flashName();setTimeout(flashTeam,1450)}
+function clearAuthFields(){authName.value="";authMsg.textContent=""}
+function flashName(){let old=document.getElementById("nameFlash");if(old)old.remove();let el=document.createElement("div");el.id="nameFlash";el.textContent=currentUser;el.style.cssText="position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:#050816ee;color:#58e6ff;font-size:clamp(48px,13vw,150px);font-weight:1000;letter-spacing:-6px;text-shadow:0 0 45px #58e6ff88;animation:flowFlash 1.35s ease forwards";document.body.appendChild(el);setTimeout(()=>el.remove(),1400)}
+function flashTeam(){
+  let old=document.getElementById("teamFlash"); if(old)old.remove();
+  let el=document.createElement("div"); el.id="teamFlash";
+  el.innerHTML='<div class="teamFlashInner"><span>BUILT BY</span><b>ANANT TIWARI • ANSH TRIVEDI • ANANT GUPTA • SHREYA SHUKLA</b></div>';
+  el.style.cssText="position:fixed;inset:0;z-index:899;display:grid;place-items:center;background:#050816e8;pointer-events:none;animation:teamFlashIn 2.2s ease forwards";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),2300);
+}
+function changeName(){let n=prompt("Enter your new name:",currentUser||"");if(!n)return;n=n.trim().replace(/\s+/g," ");if(n.length<1||n.length>24){toast("Name must be 1–24 characters.");return}currentUser=n;saveLocal();userDisplay.textContent=n;userHandle.textContent="LOCAL PROFILE";avatar.textContent=n.charAt(0).toUpperCase();settingsName.textContent=n;flashName();toast("Name updated.")}
+function logout(){changeName()}
+function boot(){let {p,d}=loadLocal();if(p?.name){currentUser=p.name;data=d||cloneDefaults();data.settings={...cloneDefaults().settings,...(data.settings||{})};auth.classList.add("hidden");app.classList.remove("hidden");userDisplay.textContent=currentUser;userHandle.textContent="LOCAL PROFILE";avatar.textContent=currentUser.charAt(0).toUpperCase();syncSettingsUI();render()}else{auth.classList.remove("hidden");app.classList.add("hidden");clearAuthFields()}}
+function persist(){saveLocal()}
+
+function persist(){saveLocal()}
+function totalCompletions(){return data.habits.reduce((n,h)=>n+Object.values(h.history).filter(Boolean).length,0)}
+function streak(h){let d=new Date(),s=0;while(h.history[dateKey(d)]){s++;d.setDate(d.getDate()-1)}return s}
+function longestStreak(h){let ks=Object.keys(h.history).filter(k=>h.history[k]).sort(),set=new Set(ks),best=0;for(const k of ks){let p=parseKey(k);p.setDate(p.getDate()-1);if(!set.has(dateKey(p))){let n=0,d=parseKey(k);while(set.has(dateKey(d))){n++;d.setDate(d.getDate()+1)}best=Math.max(best,n)}}return best}
+function completion(h){let v=Object.values(h.history);return v.length?Math.round(v.filter(Boolean).length/v.length*100):0}
+function activeDays(){let n=0;for(let i=0;i<30;i++){let d=new Date();d.setDate(d.getDate()-i);if(data.habits.some(h=>h.history[dateKey(d)]))n++}return n}
+function perfectDays(){let n=0;if(!data.habits.length)return 0;for(let i=0;i<30;i++){let d=new Date();d.setDate(d.getDate()-i);let k=dateKey(d);if(data.habits.every(h=>h.history[k]))n++}return n}
+function requiredMinutes(h){let base=Number(h.min)||20,mult={easy:.75,normal:1,hard:1.25,elite:1.5}[h.difficulty||data.settings.difficulty]||1;if(data.settings.mode==="balanced")mult*=.75;if(data.settings.mode==="focus")mult*=.9;return Math.max(1,Math.round(base*mult))}
+function addHabit(){let name=habitName.value.trim();if(!name){toast("Enter a habit name.");return}data.habits.push({id:Date.now(),name,goal:habitGoal.value.trim()||"Daily",icon:habitIcon.value,min:Number(habitMin.value),difficulty:habitDifficulty.value,history:{},runs:{}});persist();habitName.value="";habitGoal.value="";render();toast("Habit deployed.");}
+function startTask(id){let h=data.habits.find(x=>x.id===id);if(!h||h.history[today()])return;let mins=requiredMinutes(h);h.runs[today()]={startedAt:Date.now(),requiredMs:mins*60000,difficulty:h.difficulty};persist();playSound("start",h.difficulty);render();toast(`${h.name} started • ${mins} minute gate.`)}
+function elapsed(h){let r=h.runs?.[today()];return r?Math.max(0,Date.now()-r.startedAt):0}
+function ready(h){return elapsed(h)>=(h.runs?.[today()]?.requiredMs||requiredMinutes(h)*60000)}
+function requestComplete(id){let h=data.habits.find(x=>x.id===id);if(!h||h.history[today()])return;if(!h.runs?.[today()]){toast("Start the mission first. Instant completion is disabled.");return}if(!ready(h)){let left=Math.ceil((h.runs[today()].requiredMs-elapsed(h))/60000);toast(`Locked • ${left} minute(s) remaining.`);return}pendingComplete=id;verifyText.innerHTML=`You have cleared the <b>${requiredMinutes(h)}-minute ${esc(h.difficulty||"normal")} gate</b> for <b>${esc(h.name)}</b>. Confirm that you genuinely completed the mission. This application records your declaration; it cannot physically verify your behaviour.`;verifyModal.classList.add("open")}
+function confirmComplete(){if(pendingComplete==null)return;let h=data.habits.find(x=>x.id===pendingComplete);if(!h)return;h.history[today()]=true;h.runs[today()].completedAt=Date.now();persist();closeVerify();playSound("complete",h.difficulty);render();toast("Mission verified ✓ "+randomMotivation())}
+function closeVerify(){verifyModal.classList.remove("open");pendingComplete=null}
+function openMenu(id){let a=prompt("Type EDIT or DELETE");if(!a)return;if(a.toUpperCase()==="EDIT")openEdit(id);else if(a.toUpperCase()==="DELETE")delHabit(id)}
+function delHabit(id){if(!confirm("Delete this habit and all its history?"))return;data.habits=data.habits.filter(h=>h.id!==id);persist();render();toast("Habit removed.")}
+function openEdit(id){let h=data.habits.find(x=>x.id===id);if(!h)return;editingId=id;editName.value=h.name;editGoal.value=h.goal;editIcon.value=h.icon;editMin.value=h.min;editDifficulty.value=h.difficulty||"normal";editModal.classList.add("open")}
+function closeEdit(){editModal.classList.remove("open");editingId=null}
+function saveEdit(){let h=data.habits.find(x=>x.id===editingId);if(!h)return;h.name=editName.value.trim()||h.name;h.goal=editGoal.value.trim()||"Daily";h.icon=editIcon.value;h.min=Number(editMin.value);h.difficulty=editDifficulty.value;persist();closeEdit();render();toast("Habit updated.")}
+function formatTimer(h){if(h.history[today()])return"Verified today ✓";if(!h.runs?.[today()])return`Not started · ${requiredMinutes(h)} min gate`;let left=Math.max(0,h.runs[today()].requiredMs-elapsed(h));if(left<=0)return"Gate cleared · verification unlocked";let m=Math.floor(left/60000),s=Math.ceil((left%60000)/1000);return`Timer running · ${m}m ${String(s).padStart(2,"0")}s remaining`}
+function renderHabits(){let box=habits;box.innerHTML="";if(!data.habits.length){box.innerHTML='<div class="empty"><b>No active habits</b>Deploy your first mission above.</div>';return}data.habits.forEach(h=>{let row=document.createElement("div");row.className="habit";let ds="";for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);ds+=`<span class="day ${h.history[dateKey(d)]?"done":""}">${d.toLocaleDateString("en-IN",{weekday:"narrow"})}</span>`}
+let readyNow=ready(h),label=h.history[today()]?"COMPLETED ✓":!h.runs?.[today()]?"START MISSION":readyNow?"VERIFY COMPLETE":"RUNNING…",cls=h.history[today()]?"done":readyNow?"ready":h.runs?.[today()]?"running":"";
+let action=h.history[today()]?"":!h.runs?.[today()]?`startTask(${h.id})`:readyNow?`requestComplete(${h.id})`:"toast('Gate is still running.')";
+row.innerHTML=`<div class="icon">${esc(h.icon)}</div><div><div class="name">${esc(h.name)}</div><div class="meta">${esc(h.goal)} · ${esc(h.difficulty||"normal").toUpperCase()} · <span class="yellow">${streak(h)} day streak 🔥</span> · ${completion(h)}%</div><div class="timer">${formatTimer(h)}</div></div><div class="days">${ds}</div><button class="mission ${cls}" onclick="${action}" ${h.history[today()]?"disabled":""}>${label}</button><button class="more" onclick="openMenu(${h.id})">⋮</button>`;box.appendChild(row)})}
+function renderDashboard(){let total=data.habits.length,done=data.habits.filter(h=>h.history[today()]).length,pct=total?Math.round(done/total*100):0;percent.textContent=pct+"%";progressFill.style.width=pct+"%";doneCount.textContent=`${done}/${total}`;bestStreak.textContent=Math.max(0,...data.habits.map(streak),0)+" 🔥";document.getElementById("perfectDays").textContent=perfectDays();totalCompletions.textContent=totalCompletions();dateLabel.textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"short",year:"numeric"});modeLabel.textContent=`${data.settings.mode.toUpperCase()} MODE • ${data.settings.difficulty.toUpperCase()} PROTOCOL`;statusLine.textContent=total?(pct===100?"ALL SYSTEMS GREEN — every mission verified.":pct>=50?"Momentum detected. Verify the remaining missions.":"System awaiting verified completions."):"Deploy a habit to initialize your system.";motivation.textContent=randomMotivation();renderHabits();renderHeat()}
+function renderHeat(){let h='<div class="heatGrid">';for(let i=29;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=dateKey(d),count=data.habits.filter(x=>x.history[k]).length,level=data.habits.length?Math.min(4,Math.ceil(count/data.habits.length*4)):0;h+=`<span class="cell ${level?"l"+level:""}" title="${k} — ${count}/${data.habits.length}"></span>`}heat.innerHTML=h+"</div>"}
+function renderAnalytics(){let total=totalCompletions(),possible=data.habits.reduce((n,h)=>n+Object.keys(h.history).length,0);rate.textContent=(possible?Math.round(total/possible*100):0)+"%";currentStreak.textContent=Math.max(0,...data.habits.map(streak),0);consistency.textContent=Math.round(activeDays()/30*100)+"%";activeHabits.textContent=data.habits.length;leaderboard.innerHTML=data.habits.slice().sort((a,b)=>completion(b)-completion(a)).map((h,i)=>`<div class="achievement"><div class="badge">${["🥇","🥈","🥉","✦"][i]||"•"}</div><div><b>${esc(h.name)}</b><span>${completion(h)}% completion · ${longestStreak(h)} day longest streak · ${requiredMinutes(h)} min gate</span></div></div>`).join("")||'<div class="empty">No habits yet.</div>';let ins=[];if(data.habits.length){let best=data.habits.slice().sort((a,b)=>completion(b)-completion(a))[0];ins.push(`Strongest protocol: <b>${esc(best.name)}</b> at ${completion(best)}%.`);ins.push(activeDays()<10?"Activity density is low. Do not add more habits until execution improves.":`${activeDays()} of the last 30 days contain verified activity.`);ins.push("Strict mode blocks instant completion but cannot prove real-world behaviour. Your honesty remains the final control.");}else ins.push("Deploy habits to generate insights.");insights.innerHTML=ins.map(x=>`<div class="quote">${x}</div>`).join("");drawChart()}
+function drawChart(){let c=chart,ctx=c.getContext("2d"),r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);let w=r.width,h=r.height;ctx.clearRect(0,0,w,h);let vals=[];for(let i=13;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);vals.push(data.habits.filter(x=>x.history[dateKey(d)]).length)}let max=Math.max(1,data.habits.length),pad=28;ctx.strokeStyle="#7d96ff1f";for(let j=0;j<5;j++){let y=pad+(h-pad*2)*j/4;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-pad,y);ctx.stroke()}ctx.beginPath();vals.forEach((v,i)=>{let x=pad+(w-pad*2)*i/(vals.length-1),y=h-pad-(h-pad*2)*(v/max);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle="#58e6ff";ctx.lineWidth=3;ctx.stroke();vals.forEach((v,i)=>{let x=pad+(w-pad*2)*i/(vals.length-1),y=h-pad-(h-pad*2)*(v/max);ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fillStyle="#9d7cff";ctx.fill()})}
+function renderCalendar(){let now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0),start=(first.getDay()+6)%7;monthLabel.textContent=now.toLocaleDateString("en-IN",{month:"long",year:"numeric"});let h=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`<div class="calhead">${x}</div>`).join("");for(let i=0;i<start;i++)h+="<div></div>";for(let d=1;d<=last.getDate();d++){let dt=new Date(y,m,d),k=dateKey(dt),count=data.habits.filter(x=>x.history[k]).length,done=data.habits.length&&count===data.habits.length;h+=`<div class="cal ${done?"done":""} ${k===today()?"today":""}"><b>${d}</b><br><span class="${count?"green":""}">${count}/${data.habits.length}</span></div>`}calendarGrid.innerHTML=h}
+function renderAchievements(){let days=new Set(data.habits.flatMap(h=>Object.keys(h.history).filter(k=>h.history[k]))).size;let checks=[["🌱","First Step","Verify your first mission.",totalCompletions()>=1],["🔥","On Fire","Reach a 7-day streak.",data.habits.some(h=>longestStreak(h)>=7)],["⚡","Perfect Day","Verify every active habit in one day.",perfectDays()>=1],["🚀","30 Club","Record 30 active days.",days>=30],["💎","Century","Reach 100 verified completions.",totalCompletions()>=100],["👑","Elite Operator","Use Elite difficulty and complete 10 missions.",data.habits.some(h=>h.difficulty==="elite")&&totalCompletions()>=10]];achievementsList.innerHTML=checks.map(x=>`<div class="achievement" style="opacity:${x[3]?1:.35}"><div class="badge">${x[0]}</div><div><b>${x[1]} ${x[3]?"✓":"LOCKED"}</b><span>${x[2]}</span></div></div>`).join("")}
+function render(){if(!data)return;renderDashboard();renderAnalytics();renderCalendar();renderAchievements();syncSettingsUI()}
+function randomMotivation(){return QUOTES[Math.floor(Math.random()*QUOTES.length)]}
+function newMotivation(){motivationBox.textContent=randomMotivation();playSound("milestone",data.settings.difficulty);toast("Motivation protocol refreshed.")}
+function changeMode(v){data.settings.mode=v;persist();render();toast(`${v.toUpperCase()} mode enabled.`)}
+function changeDifficulty(v){data.settings.difficulty=v;persist();render();toast(`${v.toUpperCase()} difficulty selected.`)}
+function syncSettingsUI(){if(!data)return;modeSelect.value=data.settings.mode;globalDifficulty.value=data.settings.difficulty;motivationBox.textContent=randomMotivation();settingsName.textContent=currentUser||"User";document.body.dataset.theme=data.settings.theme||"midnight";document.getElementById("themeSelect")&&(document.getElementById("themeSelect").value=data.settings.theme||"midnight");document.body.classList.toggle("compactMode",data.settings.compact===true);document.querySelectorAll("[data-setting]").forEach(t=>t.classList.toggle("on",data.settings[t.dataset.setting]!==false));let r=document.getElementById("reminderSelect");if(r)r.value=data.settings.reminder||"off";let ns=document.getElementById("notifyStatus");if(ns)ns.textContent=("Notification" in window)?Notification.permission:"Unavailable"}
+function playSound(type,difficulty="normal"){if(!data?.settings?.sound)return;try{let AC=window.AudioContext||window.webkitAudioContext,a=new AC(),o=a.createOscillator(),g=a.createGain();let f=SOUND_FREQ[difficulty]||SOUND_FREQ.normal,seq=type==="complete"?f:type==="start"?[f[0]]:[f[0],f[f.length-1]];o.type=type==="complete"?"sine":"triangle";o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.001,a.currentTime);g.gain.exponentialRampToValueAtTime(.045,a.currentTime+.02);o.frequency.value=seq[0];o.start();if(seq.length>1){o.frequency.setValueAtTime(seq[0],a.currentTime+.06);o.frequency.linearRampToValueAtTime(seq[1],a.currentTime+.18)}g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.25);o.stop(a.currentTime+.27)}catch(e){}}
+function exportData(type){let stamp=today();if(type==="json"){let out={product:"Habit FlowX Habit Performance OS",version:3,exportedAt:new Date().toISOString(),name:currentUser,data};download(`habitflowx-${String(currentUser).replace(/[^a-z0-9]+/gi,"-")}-${stamp}.json`,JSON.stringify(out,null,2),"application/json")}else{let rows=[["Date","Habit","Goal","Difficulty","Completed"],["","","","",""]];rows=rows.slice(0,1);data.habits.forEach(h=>Object.keys(h.history).sort().forEach(k=>rows.push([k,h.name,h.goal,h.difficulty||"normal",h.history[k]?"YES":"NO"])));download(`habitflowx-${String(currentUser).replace(/[^a-z0-9]+/gi,"-")}-${stamp}.csv`,rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")).join("\n"),"text/csv")}toast("User data downloaded.")}
+function download(name,content,type){let b=new Blob([content],{type}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result),d=x.data||x;if(!Array.isArray(d.habits))throw Error();data=d;data.settings=data.settings||cloneDefaults().settings;persist();render();toast("Backup restored for current user.")}catch(err){toast("Invalid backup file.")}};r.readAsText(f);e.target.value=""}
+function resetUser(){if(!confirm("Permanently clear current user's habits and history?"))return;data=cloneDefaults();persist();render();toast("User data reset.")}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.view).classList.add("active");if(b.dataset.view==="analytics")setTimeout(drawChart,30)}));
+document.querySelectorAll(".toggle").forEach(t=>t.addEventListener("click",()=>{let k=t.dataset.setting;data.settings[k]=!data.settings[k];t.classList.toggle("on",data.settings[k]);if(k==="compact")document.body.classList.toggle("compactMode",data.settings[k]);if(k==="reducedEffects")document.body.classList.toggle("reducedEffects",data.settings[k]);persist();toast(`${k} ${data.settings[k]?"enabled":"disabled"}.`)}));
+function saveReminder(v){data.settings.reminder=v;persist();toast(v==="off"?"Reminders disabled.":`Reminder preference: ${v}.`)}
+async function requestNotifications(){if(!("Notification" in window)){toast("Browser notifications are not supported.");return}let p=await Notification.requestPermission();document.getElementById("notifyStatus").textContent=p;toast(p==="granted"?"Notifications enabled.":`Notification permission: ${p}.`)}
+function resetToday(){if(!confirm("Reset today's completion and running timers?"))return;data.habits.forEach(h=>{delete h.history[today()];delete h.runs[today()]});persist();render();toast("Today's progress reset.")}
+function resetSettings(){if(!confirm("Reset all settings to defaults?"))return;data.settings=cloneDefaults().settings;persist();syncSettingsUI();render();toast("Settings restored.")}
+
+
+function changeTheme(v){
+  data.settings.theme=v;
+  document.body.dataset.theme=v;
+  persist();
+  toast(v.charAt(0).toUpperCase()+v.slice(1)+" theme enabled.");
+}
+function copyMotivation(){
+  const t=document.getElementById("motivationBox")?.textContent||"";
+  if(!t){toast("Generate a motivation first.");return}
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>toast("Motivation copied."),()=>toast("Copy unavailable."));
+  else toast("Copy unavailable in this browser.");
+}
+function showSystemInfo(){
+  const habits=data?.habits?.length||0, completions=totalCompletions();
+  alert(`Habit FlowX\n\nProfile: ${currentUser}\nHabits: ${habits}\nVerified completions: ${completions}\nStorage: Browser localStorage\nDatabase: None\nAccount server: None`);
+}
+
+window.addEventListener("resize",()=>document.getElementById("analytics").classList.contains("active")&&drawChart());
+setInterval(()=>currentUser&&renderHabits(),1000);boot();
+</script>
+</body></html>
